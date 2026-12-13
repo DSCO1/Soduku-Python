@@ -7,9 +7,7 @@ from sudoku.solver import SudokuSolver
 class SudokuApp:
     """Main Tkinter application for the Sudoku game."""
 
-    # =========================================================
     # UI CONFIGURATION
-    # =========================================================
 
     WINDOW_BG = "#F4F6F8"
     BOARD_BG = "#FFFFFF"
@@ -71,9 +69,7 @@ class SudokuApp:
         # Start timer loop.
         self._update_timer()
 
-    # =========================================================
     # UI CREATION
-    # =========================================================
 
     def _create_widgets(self):
         """Create all application widgets."""
@@ -86,9 +82,7 @@ class SudokuApp:
         )
         main_frame.pack()
 
-        # -----------------------------------------------------
         # TITLE
-        # -----------------------------------------------------
 
         title = tk.Label(
             main_frame,
@@ -110,9 +104,7 @@ class SudokuApp:
             pady=(2, 12)
         )
 
-        # -----------------------------------------------------
         # DIFFICULTY
-        # -----------------------------------------------------
 
         difficulty_frame = tk.Frame(
             main_frame,
@@ -161,10 +153,7 @@ class SudokuApp:
             side=tk.LEFT
         )
 
-        # -----------------------------------------------------
         # SUDOKU BOARD
-        # -----------------------------------------------------
-
         # Outer dark border around the complete board.
         board_outer = tk.Frame(
             main_frame,
@@ -186,15 +175,11 @@ class SudokuApp:
 
             for col in range(9):
 
-                # -------------------------------------------------
                 # CELL FRAME
-                # -------------------------------------------------
-                #
                 # Every cell gets its own border.
                 # Additional spacing is added after every
                 # third row/column to visually separate
                 # the 3x3 Sudoku boxes.
-                # -------------------------------------------------
 
                 cell_frame = tk.Frame(
                     board_frame,
@@ -232,9 +217,7 @@ class SudokuApp:
                     ),
                 )
 
-                # -------------------------------------------------
                 # ENTRY
-                # -------------------------------------------------
 
                 cell = tk.Entry(
                     cell_frame,
@@ -269,9 +252,8 @@ class SudokuApp:
 
             self.cells.append(row_cells)
 
-        # -----------------------------------------------------
         # GAME INFORMATION
-        # -----------------------------------------------------
+        
 
         info_frame = tk.Frame(
             main_frame,
@@ -307,9 +289,7 @@ class SudokuApp:
             padx=20,
         )
 
-        # -----------------------------------------------------
         # STATUS MESSAGE
-        # -----------------------------------------------------
 
         status_frame = tk.Frame(
             main_frame,
@@ -334,9 +314,7 @@ class SudokuApp:
 
         self.status_label.pack()
 
-        # -----------------------------------------------------
         # CONTROL BUTTONS
-        # -----------------------------------------------------
 
         button_frame = tk.Frame(
             main_frame,
@@ -404,9 +382,7 @@ class SudokuApp:
             padx=4,
         )
 
-    # =========================================================
     # NEW GAME
-    # =========================================================
 
     def _start_new_game(self):
         """Generate and display a new Sudoku puzzle."""
@@ -448,9 +424,7 @@ class SudokuApp:
             )
         )
 
-    # =========================================================
     # DISPLAY BOARD
-    # =========================================================
 
     def _display_board(self):
         """Display the current Sudoku board."""
@@ -478,9 +452,7 @@ class SudokuApp:
                     col,
                 )
 
-                # -------------------------------------------------
                 # FIXED PUZZLE CELL
-                # -------------------------------------------------
 
                 if value != 0:
 
@@ -495,9 +467,7 @@ class SudokuApp:
                         fg=self.FIXED_TEXT,
                     )
 
-    # =========================================================
     # INPUT HANDLING
-    # =========================================================
 
     def _handle_cell_input(
         self,
@@ -513,9 +483,7 @@ class SudokuApp:
         Wrong-but-locally-valid answers are also rejected.
         """
 
-        # -----------------------------------------------------
         # FIXED CELLS
-        # -----------------------------------------------------
 
         if self.board.is_fixed(
             row,
@@ -525,9 +493,7 @@ class SudokuApp:
 
         cell = self.cells[row][col]
 
-        # -----------------------------------------------------
         # CLEAR CELL
-        # -----------------------------------------------------
 
         if event.keysym in (
             "BackSpace",
@@ -551,26 +517,18 @@ class SudokuApp:
 
             return "break"
 
-        # -----------------------------------------------------
         # IGNORE SPECIAL KEYS
-        # -----------------------------------------------------
-        #
         # Arrow keys, Shift, Ctrl, Tab, etc. don't have
         # a useful event.char value.
-        #
         # This prevents:
-        #
         # ValueError: invalid literal for int()
-        #
-        # -----------------------------------------------------
+        
 
         if not event.char:
 
             return "break"
 
-        # -----------------------------------------------------
         # ONLY ALLOW 1-9
-        # -----------------------------------------------------
 
         if event.char not in "123456789":
 
@@ -585,9 +543,7 @@ class SudokuApp:
 
         value = int(event.char)
 
-        # -----------------------------------------------------
         # SUDOKU RULE VALIDATION
-        # -----------------------------------------------------
 
         if not self.board.is_valid_move(
             row,
@@ -609,9 +565,7 @@ class SudokuApp:
 
             return "break"
 
-        # -----------------------------------------------------
         # CHECK ACTUAL SOLUTION
-        # -----------------------------------------------------
 
         correct_value = (
             self.solution_board.get(
@@ -636,9 +590,7 @@ class SudokuApp:
 
             return "break"
 
-        # -----------------------------------------------------
         # CORRECT ANSWER
-        # -----------------------------------------------------
 
         # Clear first so the cell never contains
         # multiple characters.
@@ -669,9 +621,7 @@ class SudokuApp:
             )
         )
 
-        # -----------------------------------------------------
         # AUTOMATIC COMPLETION
-        # -----------------------------------------------------
 
         if self.board.is_complete():
 
@@ -679,9 +629,7 @@ class SudokuApp:
 
         return "break"
 
-    # =========================================================
     # RESET
-    # =========================================================
 
     def _reset_game(self):
         """Reset the current puzzle."""
@@ -699,16 +647,12 @@ class SudokuApp:
             text="Puzzle reset."
         )
 
-    # =========================================================
     # CHECK SOLUTION
-    # =========================================================
 
     def _check_solution(self):
         """Check whether the current puzzle is solved."""
 
-        # -----------------------------------------------------
         # INCOMPLETE BOARD
-        # -----------------------------------------------------
 
         if not self.board.is_complete():
 
@@ -721,9 +665,7 @@ class SudokuApp:
 
             return
 
-        # -----------------------------------------------------
         # COMPARE AGAINST SOLUTION
-        # -----------------------------------------------------
 
         for row in range(9):
 
@@ -754,9 +696,7 @@ class SudokuApp:
 
                     return
 
-        # -----------------------------------------------------
         # SOLVED
-        # -----------------------------------------------------
 
         self.timer_running = False
 
@@ -768,9 +708,7 @@ class SudokuApp:
             )
         )
 
-    # =========================================================
     # HINT
-    # =========================================================
 
     def _give_hint(self):
         """Reveal the correct value for one empty cell."""
@@ -836,9 +774,7 @@ class SudokuApp:
             )
         )
 
-    # =========================================================
     # GAME INFORMATION
-    # =========================================================
 
     def _update_game_info(self):
         """Update timer and mistake information."""
@@ -853,9 +789,8 @@ class SudokuApp:
             )
         )
 
-    # =========================================================
     # TIMER
-    # =========================================================
+    
 
     def _format_time(self):
         """Return elapsed time as MM:SS."""

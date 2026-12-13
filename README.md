@@ -53,13 +53,11 @@ Sudoku-Python-Assessment/
 ├── main.py
 │
 ├── sudoku/
-│   ├── __init__.py
 │   ├── board.py
 │   ├── solver.py
 │   └── generator.py
 │
 ├── ui/
-│   ├── __init__.py
 │   └── app.py
 │
 ├── tests/

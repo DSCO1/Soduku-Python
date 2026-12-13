@@ -22,9 +22,9 @@ class SudokuBoard:
         self.grid = deepcopy(grid)
         self.original_grid = deepcopy(grid)
 
-    # =========================================================
+   
     # VALIDATION
-    # =========================================================
+   
 
     @classmethod
     def _is_valid_grid_structure(cls, grid):
@@ -75,10 +75,9 @@ class SudokuBoard:
                 "Row and column must be between 0 and 8."
             )
 
-    # =========================================================
+   
     # BASIC BOARD OPERATIONS
-    # =========================================================
-
+   
     def get(self, row, col):
         """Return the value at a specific cell."""
 
@@ -117,9 +116,9 @@ class SudokuBoard:
 
         return self.get(row, col) == self.EMPTY
 
-    # =========================================================
+    
     # SUDOKU VALIDATION
-    # =========================================================
+   
 
     def is_valid_move(self, row, col, value):
         """
@@ -137,10 +136,9 @@ class SudokuBoard:
         ):
             return False
 
-        # -----------------------------------------------------
+        
         # ROW CHECK
-        # -----------------------------------------------------
-
+       
         for current_col in range(self.SIZE):
 
             if current_col == col:
@@ -149,9 +147,9 @@ class SudokuBoard:
             if self.grid[row][current_col] == value:
                 return False
 
-        # -----------------------------------------------------
+       
         # COLUMN CHECK
-        # -----------------------------------------------------
+        
 
         for current_row in range(self.SIZE):
 
@@ -161,10 +159,9 @@ class SudokuBoard:
             if self.grid[current_row][col] == value:
                 return False
 
-        # -----------------------------------------------------
+       
         # 3x3 BOX CHECK
-        # -----------------------------------------------------
-
+        
         box_start_row = (
             row // self.BOX_SIZE
         ) * self.BOX_SIZE
@@ -226,10 +223,9 @@ class SudokuBoard:
 
         return True
 
-    # =========================================================
+   
     # SEARCH / COMPLETION
-    # =========================================================
-
+   
     def find_empty_cell(self):
         """Return the first empty cell as (row, column)."""
 
@@ -256,9 +252,9 @@ class SudokuBoard:
 
         return self.is_valid_board()
 
-    # =========================================================
+   
     # RESET / COPY
-    # =========================================================
+   
 
     def reset(self):
         """Reset the board to its original puzzle state."""
@@ -280,9 +276,9 @@ class SudokuBoard:
 
         return new_board
 
-    # =========================================================
+   
     # REPRESENTATION
-    # =========================================================
+   
 
     def __str__(self):
         """Return a readable representation of the board."""

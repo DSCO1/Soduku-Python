@@ -31,9 +31,7 @@ INVALID_COMPLETE_GRID = [
 ]
 
 
-# ============================================================
 # Board Tests
-# ============================================================
 
 def test_board_creation():
     board = SudokuBoard(TEST_GRID)
@@ -151,9 +149,8 @@ def test_invalid_complete_board_is_not_complete():
     assert not board.is_valid_board()
 
 
-# ============================================================
+
 # Solver Tests
-# ============================================================
 
 def test_solver_solves_puzzle():
     board = SudokuBoard(TEST_GRID)
@@ -220,9 +217,9 @@ def test_solver_rejects_invalid_board():
     assert solver.solve(board) is False
 
 
-# ============================================================
+
 # Generator Tests
-# ============================================================
+
 
 def test_generate_easy_puzzle():
     generator = SudokuGenerator()
